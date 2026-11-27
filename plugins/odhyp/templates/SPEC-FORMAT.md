@@ -20,7 +20,7 @@ A spec records an agreed feature design. Tickets carry everything needed to buil
 id: S-0005
 title: Build dashboard
 status: draft             # draft | accepted | done
-tickets: [T-0018, T-0019] # filled by to-tickets
+tickets: [T-0018, T-0019] # filled by to-tickets; implement appends split-off tickets
 ---
 ```
 

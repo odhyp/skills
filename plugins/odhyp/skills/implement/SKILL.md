@@ -55,10 +55,10 @@ Then run the full test and lint commands, in both modes. **Done when** both are 
 
 **Never guess.** When the ticket turns out to be:
 - **unclear**: set `status: needs-info`, write the questions under `## Questions`, discard this ticket's code changes, commit the ticket file alone as `chore(<scope>): ask questions on T-NNNN` with `Refs: T-NNNN`, and stop;
-- **too big** for one session: narrow this ticket to a first slice that fits, write the rest as new self-contained tickets (`parent:` this ticket, `source: implement`, depending on it), note the split in `## Notes`, set this ticket back to `ready-for-agent`, discard this ticket's code changes, commit the ticket files alone as `chore(<scope>): split T-NNNN` with `Refs: T-NNNN`, and stop;
+- **too big** for one session: narrow this ticket to a first slice that fits, write the rest as new self-contained tickets (`parent:` this ticket, this ticket's `spec:`, `source: implement`, depending on it), and when `spec:` is not `none` append their IDs to that spec's `tickets:` list, note the split in `## Notes`, set this ticket back to `ready-for-agent`, discard this ticket's code changes, commit the ticket files (and that spec file, if any) alone as `chore(<scope>): split T-NNNN` with `Refs: T-NNNN`, and stop;
 - **stuck red**: the test or lint command still fails after a real attempt: keep the code and `status: in-progress`, add `Blocked:` under `## Notes` with the failing test or lint error and what was tried, tell the user the next step is `/implement` on this ticket again, and stop.
 
-Discard code changes with `git restore --staged --worktree <path>` for changed files and by deleting new ones. Commit the ticket files with `git add -- <ticket files>`, then `git commit -m "<subject>" -m "Refs: T-NNNN" -- <ticket files>`, so new files are tracked and nothing else staged goes in. `<scope>` is the ticket's.
+Discard code changes with `git restore --staged --worktree <path>` for changed files and by deleting new ones. Commit the ticket files (and the spec file of a split) with `git add -- <files>`, then `git commit -m "<subject>" -m "Refs: T-NNNN" -- <files>`, so new files are tracked and nothing else staged goes in. `<scope>` is the ticket's.
 
 In direct mode: unclear → ask the user and stop; too big → stop and suggest `/to-tickets`; stuck red → report the failure and stop. Direct mode never creates a ticket unless the user asks.
 

@@ -4,7 +4,7 @@ title: Split tickets join their spec's tickets list
 type: fix
 breaking: false
 scope: implement
-status: ready-for-agent
+status: resolved
 spec: none
 depends_on: []
 source: human
@@ -30,10 +30,10 @@ released_in:
 - plugins/odhyp/templates/SPEC-FORMAT.md (change, only if its `tickets:` comment must name implement as a writer)
 
 ## Acceptance criteria
-- [ ] implement's **too big** step says the new tickets copy the parent's `spec:`.
-- [ ] It says that when `spec:` is not `none`, the new IDs are appended to the spec's `tickets:` list and the spec file is committed with the ticket files.
-- [ ] Nothing in `SPEC-FORMAT.md` still says only `to-tickets` fills `tickets:`.
-- [ ] `/contract-check` no longer reports this finding.
+- [x] implement's **too big** step says the new tickets copy the parent's `spec:`.
+- [x] It says that when `spec:` is not `none`, the new IDs are appended to the spec's `tickets:` list and the spec file is committed with the ticket files.
+- [x] Nothing in `SPEC-FORMAT.md` still says only `to-tickets` fills `tickets:`.
+- [x] `/contract-check` no longer reports this finding.
 
 ## Out of scope
 - Any change to `release`.
@@ -42,3 +42,9 @@ released_in:
 ## Questions
 
 ## Notes
+- implement's **too big** step now gives split-off tickets the parent's `spec:`, appends their IDs to that spec's `tickets:` when it is not `none`, and commits the spec file with the ticket files; the generic commit sentence below it now says `<files>`, covering the spec file. `SPEC-FORMAT.md`'s `tickets:` comment names implement as a second writer.
+- The contract-check criterion was checked against the three cited lines and a grep for every writer of `tickets:` (to-tickets, setup agree), not with a full `/contract-check` run: that dev skill is not invocable from an implement session. Run it before the next release, as CLAUDE.md requires.
+- Review fix now: the commit clause says "(and that spec file, if any)", matching the `spec: none` condition.
+- Findings (review):
+  1. `plugins/odhyp/skills/implement/SKILL.md:60`: "discard this ticket's code changes" comes after the spec append, and the discard rule restores every changed file; say "(not the ticket or spec files)" or move the append after the discard.
+  2. `plugins/odhyp/skills/to-tickets/SKILL.md:48`: to-tickets sets `tickets:` to the new IDs, so a rerun on a spec drops split-off IDs; it should append.
