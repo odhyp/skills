@@ -32,6 +32,10 @@ _Avoid_: plan, refine, groom
 The **Skill** that reproduces a bug of unknown cause and finds its root cause from the code, then hands its numbered findings to `implement` or `to-tickets` the way **Shape** hands off agreed work.
 _Avoid_: debug, triage
 
+**Contract check**:
+The dev-only **Manual skill** that reads every odhyp **Skill**, template, **Glossary** entry and decision and reports where they disagree; it writes nothing.
+_Avoid_: lint, consistency audit
+
 ### Work items
 
 **Ticket**:
