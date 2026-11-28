@@ -4,7 +4,7 @@ title: Diagnose tags where each finding's fix belongs
 type: fix
 breaking: false
 scope: skills
-status: ready-for-agent
+status: resolved
 spec: none
 depends_on: []
 source: human
@@ -32,8 +32,8 @@ The Diagnosis Summary has no tag, so neither diagnose nor to-tickets can tell wh
 - plugins/odhyp/skills/diagnose/SKILL.md (change)
 
 ## Acceptance criteria
-- [ ] The Diagnosis Summary template shows the tag after the title.
-- [ ] diagnose's rules list the three tags and when each applies.
+- [x] The Diagnosis Summary template shows the tag after the title.
+- [x] diagnose's rules list the three tags and when each applies.
 - [ ] `/contract-check` no longer reports this finding.
 
 ## Out of scope
@@ -42,3 +42,8 @@ The Diagnosis Summary has no tag, so neither diagnose nor to-tickets can tell wh
 ## Questions
 
 ## Notes
+- The template title is now `## 1. <one-line title>  \`code\`` (two spaces, as in session-review), and a **Tag:** rule names the three values. to-tickets needed no change: its `odhyp skill` rule reads the tag as written.
+- `/contract-check` is user-only (`disable-model-invocation`), so implement did not run it; the check was by hand: diagnose now writes the tag that `diagnose/SKILL.md` and `to-tickets/SKILL.md` read. Run `/contract-check` before release to confirm.
+- Fix now (review): left the third criterion unticked until `/contract-check` runs.
+- Findings (review):
+  1. `docs/tickets/0049-diagnose-tags-where-each-fix-belongs.md:37`: the third criterion stays open until the user runs `/contract-check` (user-only); run it before `/odhyp:release`.
