@@ -4,7 +4,7 @@ title: Ticket format statuses match implement
 type: fix
 breaking: false
 scope: templates
-status: in-progress
+status: resolved
 spec: none
 depends_on: []
 source: human
