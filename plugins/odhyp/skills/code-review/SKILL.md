@@ -23,7 +23,7 @@ Answer only *What is wrong with this code?*, judged against the brief. A file th
 
 | Area | Must hold |
 |---|---|
-| Acceptance | Every acceptance criterion is met by the code and covered by a test. Nothing in `## Out of scope` was built. `## Decisions that apply` are followed. |
+| Acceptance | Every acceptance criterion is met by the code and covered by a test; a criterion with no testable behaviour (docs, skill text) is met by the changed text and needs no test. Nothing in `## Out of scope` was built. `## Decisions that apply` are followed. |
 | Correctness | The logic is right on the edge and failure cases the ticket implies. No data loss, no secret in the diff, input validated at trust boundaries. |
 | Tests | They test behaviour, would go red if the code were wrong, and pass. Run the test and lint commands yourself. |
 | Records | The ticket's `## Notes` say what was done and the acceptance boxes are checked. A spec that the work proved wrong has a `## Decisions` entry. |
