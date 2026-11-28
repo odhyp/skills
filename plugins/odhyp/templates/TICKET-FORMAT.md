@@ -107,7 +107,7 @@ What NOT to build here.
 <!-- implement appends what it did; wontfix reason -->
 ```
 
-**`fix` tickets that `to-tickets` writes from a diagnose finding** add four sections right after `## Context`: `## Reproduction`, `## Expected / Actual`, `## Root cause`, `## Failing test to write first`.
+**Diagnose tickets** (`source: diagnose`, `type: fix` or `perf`), which `to-tickets` writes from a diagnose finding, add four sections right after `## Context`: `## Reproduction`, `## Expected / Actual`, `## Root cause`, `## Failing test to write first`.
 **Trivial-bug `fix` tickets** (cause known without a diagnosis) skip those four and state the cause in one line in `## Context`.
 
 ## Example: `feat`

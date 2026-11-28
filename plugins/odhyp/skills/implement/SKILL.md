@@ -49,7 +49,7 @@ Ask instead of building when the request is ambiguous; when it has significant a
 
 In ticket mode, the ticket is the whole brief: build exactly its acceptance criteria, inside its `## Decisions that apply` and `## Out of scope`. Read the spec only as background. In direct mode, build exactly the brief.
 
-For each acceptance criterion (direct mode: each expected outcome): write the test, run it and watch it go **red**, write the code that turns it **green**, refactor. A `fix` ticket starts with its `## Failing test to write first`; in direct mode, a diagnose finding starts with its `### Failing test to write first`. Changes with no testable behaviour (docs, skill text) skip red/green.
+For each acceptance criterion (direct mode: each expected outcome): write the test, run it and watch it go **red**, write the code that turns it **green**, refactor. A diagnose ticket (`source: diagnose`, `fix` or `perf`) starts with its `## Failing test to write first`; in direct mode, a diagnose finding starts with its `### Failing test to write first`. Changes with no testable behaviour (docs, skill text) skip red/green.
 
 Then run the full test and lint commands, in both modes. **Done when** both are clean.
 

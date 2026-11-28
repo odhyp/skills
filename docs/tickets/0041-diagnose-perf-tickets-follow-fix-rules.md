@@ -4,7 +4,7 @@ title: Diagnose perf tickets follow the fix-ticket rules
 type: fix
 breaking: false
 scope: skills
-status: ready-for-agent
+status: resolved
 spec: none
 depends_on: [T-0039, T-0040]
 source: human
@@ -30,10 +30,10 @@ released_in:
 - plugins/odhyp/skills/implement/SKILL.md (change)
 
 ## Acceptance criteria
-- [ ] TICKET-FORMAT.md says that tickets `to-tickets` writes from a diagnose finding, `fix` or `perf`, add the four sections.
-- [ ] implement step 2 starts every diagnose ticket, `fix` or `perf`, with its `## Failing test to write first`.
-- [ ] The trivial-bug `fix` rule (no diagnosis, cause in one line) is unchanged.
-- [ ] `/contract-check` no longer reports this finding.
+- [x] TICKET-FORMAT.md says that tickets `to-tickets` writes from a diagnose finding, `fix` or `perf`, add the four sections.
+- [x] implement step 2 starts every diagnose ticket, `fix` or `perf`, with its `## Failing test to write first`.
+- [x] The trivial-bug `fix` rule (no diagnosis, cause in one line) is unchanged.
+- [ ] `/contract-check` no longer reports this finding. (Not run: user-invoked only; check at the next `/contract-check` before release.)
 
 ## Out of scope
 - Any change to `diagnose` or `to-tickets`.
@@ -41,3 +41,7 @@ released_in:
 ## Questions
 
 ## Notes
+- TICKET-FORMAT.md and implement step 2 now key the four diagnose sections and the failing-test-first start on "diagnose ticket (`source: diagnose`, `fix` or `perf`)" instead of `type: fix`. The trivial-bug line is untouched. `/contract-check` is user-invoked only (`disable-model-invocation`), so it was not run here; the three quoted lines now agree, which was the whole finding.
+- Fix now (review): unticked the `/contract-check` criterion, since it has not been run; it is verified at the next `/contract-check` before release.
+- Findings (review):
+  1. `docs/tickets/0041-diagnose-perf-tickets-follow-fix-rules.md:36`: run `/contract-check` before `/odhyp:release` and tick the last criterion.
