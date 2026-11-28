@@ -58,6 +58,14 @@ _Avoid_: todo, tech debt item
 A versioned cut of the project, with its resolved **Tickets** and done **Specs** archived under that version.
 _Avoid_: deploy, ship
 
+**Finding**:
+One numbered problem that a review, **Diagnose** or a **Contract check** reports with its evidence; the user picks findings by number for `implement` or `to-tickets`.
+_Avoid_: issue, remark
+
+**Direct mode**:
+The way `implement` builds small, well-understood work found in this session from a **Brief** with no **Ticket**; it never creates one.
+_Avoid_: quick mode, ad-hoc mode
+
 ### Project
 
 **Project config**:
@@ -69,7 +77,7 @@ The project's file of its own terms, each with a one-line definition and rejecte
 _Avoid_: dictionary, vocabulary, context file
 
 **Diagram**:
-A Mermaid `.mmd` file showing the project's infrastructure, architecture or data flow. Drawn only on request or when **Shape** settles structural work.
+A Mermaid `.mmd` file showing the project's infrastructure, architecture or data flow. Drawn only on request, when **Shape** settles structural work, or when **Survey** drafts the missing views of an existing codebase.
 _Avoid_: chart, graph
 
 **Rule**:

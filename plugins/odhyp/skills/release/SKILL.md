@@ -16,12 +16,12 @@ Stop and report if any fails:
 ## 2. Collect
 
 - **Last tag:** `git describe --tags --abbrev=0` (none → everything since the first commit). Current version: the primary version file (the first under `Version files:`).
-- **Tickets:** every `resolved` ticket in the tickets folder (they have no `released_in` yet), and every `wontfix` ticket. Only the `resolved` ones are **shipped**; `wontfix` tickets are dropped work, archived but never released.
+- **Tickets:** every `resolved` ticket in the tickets folder (they have no `released_in` yet), and every `wontfix` ticket. Only the `resolved` ones are **released**; `wontfix` tickets are dropped work, archived but never released.
 - **Commits** since the last tag: their type, `!`, and any `BREAKING CHANGE:` footer. Commits catch work done without a ticket.
 
 ## 3. Compute the bump
 
-From the shipped (`resolved`) tickets and the commits together; `wontfix` tickets never count:
+From the released (`resolved`) tickets and the commits together; `wontfix` tickets never count:
 
 1. Anything breaking (`breaking: true`, `!`, `BREAKING CHANGE:`): **major**, but **minor** while the version is below 1.0.0.
 2. Otherwise any `feat`: **minor**.
@@ -35,7 +35,7 @@ Show the proposed version, the bump reason (which ticket or commit decided it), 
 ## 5. Write
 
 - The new version into every file under `Version files:` (replace the version string in each), and the version field in `package.json` or `pyproject.toml` when present.
-- The changelog: a `## [X.Y.Z] - YYYY-MM-DD` section below `## [Unreleased]`, with entries from the shipped tickets and the commits only (no `wontfix` ticket), grouped as Added / Changed / Fixed / Removed, plus a line linking to the release folder. Move any hand-written `[Unreleased]` entries into it.
+- The changelog: a `## [X.Y.Z] - YYYY-MM-DD` section below `## [Unreleased]`, with entries from the released tickets and the commits only (no `wontfix` ticket), grouped as Added / Changed / Fixed / Removed, plus a line linking to the release folder. Move any hand-written `[Unreleased]` entries into it.
 - `released_in: vX.Y.Z` on every ticket being archived.
 - A spec whose tickets are now all `resolved` or `wontfix`: `status: done`.
 
@@ -73,7 +73,7 @@ Released YYYY-MM-DD.
 - S-NNNN <title>
 ```
 
-The date line comes right after the heading, on its own line: `Released`, one space, the ISO date of the CHANGELOG section, and a full stop. The summary is the first paragraph after it. Under `## Tickets`, one `### <type>` per type of shipped ticket; the `wontfix` tickets go under `## Dropped`, and the archived specs under `## Specs`.
+The date line comes right after the heading, on its own line: `Released`, one space, the ISO date of the CHANGELOG section, and a full stop. The summary is the first paragraph after it. Under `## Tickets`, one `### <type>` per type of released ticket; the `wontfix` tickets go under `## Dropped`, and the archived specs under `## Specs`.
 
 ## 7. Commit, tag and push
 

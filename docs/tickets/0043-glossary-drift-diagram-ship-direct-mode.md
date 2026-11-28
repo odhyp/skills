@@ -4,7 +4,7 @@ title: Glossary drift in diagram, ship and direct mode
 type: fix
 breaking: false
 scope: skills
-status: ready-for-agent
+status: resolved
 spec: none
 depends_on: []
 source: human
@@ -43,11 +43,12 @@ released_in:
 - GLOSSARY.md (change)
 - plugins/odhyp/skills/release/SKILL.md (change)
 - plugins/odhyp/skills/to-adr/SKILL.md (change)
+- plugins/odhyp/skills/setup/SKILL.md (change)
 
 ## Acceptance criteria
-- [ ] The Diagram entry names survey.
-- [ ] `grep -rni ship plugins/odhyp/skills plugins/odhyp/templates` finds no use of "ship" as a word.
-- [ ] GLOSSARY.md has **Finding** and **Direct mode** entries as above.
+- [x] The Diagram entry names survey.
+- [x] `grep -rni ship plugins/odhyp/skills plugins/odhyp/templates` finds no use of "ship" as a word.
+- [x] GLOSSARY.md has **Finding** and **Direct mode** entries as above.
 - [ ] `/contract-check` no longer reports these three findings.
 
 ## Out of scope
@@ -57,3 +58,10 @@ released_in:
 ## Questions
 
 ## Notes
+- Diagram entry reworded; **Finding** and **Direct mode** added under `### Work items` after **Release**.
+- release: four "shipped" → "released"; to-adr: "shipped it" → "committed it".
+- Also changed `setup/SKILL.md:38` "not shipped in a release" → "not released": the ticket missed it, and the grep criterion requires it. Same rule as release, so no new wording.
+- Checked with `grep -rniw 'ship|shipped|ships|shipping'` over skills and templates (no hits). Criterion 4 is left unchecked: `/contract-check` has `disable-model-invocation: true`, so an agent cannot run it. The user runs it before `/odhyp:release`, as CLAUDE.md already requires.
+- Review fix now: added setup/SKILL.md to `## Files`; unchecked criterion 4 (see above).
+- Findings (review):
+  1. `docs/tickets/0043-glossary-drift-diagram-ship-direct-mode.md:52`: criterion 4 is still open. The user has to run `/contract-check` and check the box before release.
