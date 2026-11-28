@@ -62,6 +62,10 @@ _Avoid_: deploy, ship
 One numbered problem that a review, **Diagnose** or a **Contract check** reports with its evidence; the user picks findings by number for `implement` or `to-tickets`.
 _Avoid_: issue, remark
 
+**Candidate**:
+A decision **Survey** finds in the code with no stated reason, given as one line in its report for `/odhyp:to-adr` and never written as a file.
+_Avoid_: draft ADR, proposal
+
 **Direct mode**:
 The way `implement` builds small, well-understood work found in this session from a **Brief** with no **Ticket**; it never creates one.
 _Avoid_: quick mode, ad-hoc mode
