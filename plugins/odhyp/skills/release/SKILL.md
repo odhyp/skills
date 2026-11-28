@@ -37,7 +37,7 @@ Show the proposed version, the bump reason (which ticket or commit decided it), 
 - The new version into every file under `Version files:` (replace the version string in each), and the version field in `package.json` or `pyproject.toml` when present.
 - The changelog: a `## [X.Y.Z] - YYYY-MM-DD` section below `## [Unreleased]`, with entries from the released tickets and the commits only (no `wontfix` ticket), grouped as Added / Changed / Fixed / Removed, plus a line linking to the release folder. Move any hand-written `[Unreleased]` entries into it.
 - `released_in: vX.Y.Z` on every ticket being archived.
-- A spec whose tickets are now all `resolved` or `wontfix`: `status: done`.
+- An `accepted` spec with at least one ticket under `tickets:`, every one now `resolved` or `wontfix`: `status: done`. A `draft` spec is never set `done`, so it is never archived.
 
 ## 6. Archive
 

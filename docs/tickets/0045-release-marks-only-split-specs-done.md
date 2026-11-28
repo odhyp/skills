@@ -4,7 +4,7 @@ title: Release marks only split specs done
 type: fix
 breaking: false
 scope: skills
-status: ready-for-agent
+status: resolved
 spec: none
 depends_on: []
 source: human
@@ -30,8 +30,8 @@ A draft spec with `tickets: []` meets "all resolved" vacuously, so release sets 
 - plugins/odhyp/skills/release/SKILL.md (change)
 
 ## Acceptance criteria
-- [ ] release step 5 sets `status: done` only on an `accepted` spec whose `tickets:` is non-empty and all `resolved` or `wontfix`.
-- [ ] Nothing in release archives a `draft` spec.
+- [x] release step 5 sets `status: done` only on an `accepted` spec whose `tickets:` is non-empty and all `resolved` or `wontfix`.
+- [x] Nothing in release archives a `draft` spec.
 - [ ] `/contract-check` no longer reports this finding.
 
 ## Out of scope
@@ -40,3 +40,6 @@ A draft spec with `tickets: []` meets "all resolved" vacuously, so release sets 
 ## Questions
 
 ## Notes
+- Release step 5 now sets `done` only on an `accepted` spec with at least one ticket, all `resolved` or `wontfix`, and states that a `draft` spec is never set `done`. Step 6 archives only `done` specs, so it needs no change.
+- `/contract-check` is user-only (`disable-model-invocation`), so it was not run and criterion 3 stays open until the user's pre-release run confirms it. By reading, the finding's three quotes no longer conflict: a `draft` spec with `tickets: []` is not `accepted`.
+- Fix now (review): unticked criterion 3, which was ticked without the check being run.
