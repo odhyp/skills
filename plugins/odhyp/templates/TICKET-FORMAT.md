@@ -57,7 +57,7 @@ Identical to commit types.
 | `ready-for-human` | Needs a person (credentials, DNS, design call, manual test) | any skill, human |
 | `needs-info` | Blocked on the questions in `## Questions`; eligible for an agent again once all are answered | implement (sets and clears), setup (import), human (clears) |
 | `in-progress` | An agent is working on it (crash recovery) | implement |
-| `resolved` | Code and tests committed | implement, in the same commit as the code; human, for `ready-for-human` work done by hand; setup, for imported done items |
+| `resolved` | Code and tests committed | implement, in the same commit as the code; human, for `ready-for-human` work done by hand or an `in-progress` ticket finished by hand after implement refuses it for repeated failures; setup, for imported done items |
 | `wontfix` | Dropped (incl. duplicates); reason in `## Notes` | human, setup (imported dropped items) |
 
 Dependencies are not a status: `implement` refuses to start until every `depends_on` ticket is `resolved`.
@@ -68,9 +68,10 @@ stateDiagram-v2
     [*] --> ready_for_human
     ready_for_agent --> in_progress: /implement
     in_progress --> resolved: done + committed
+    in_progress --> resolved: human fixes it by hand
     in_progress --> needs_info: unclear
     in_progress --> ready_for_agent: too big → split
-    needs_info --> ready_for_agent: questions answered
+    needs_info --> in_progress: answered, /implement
     ready_for_human --> resolved: human does it
     ready_for_human --> ready_for_agent: human decides, agent builds
     ready_for_agent --> wontfix

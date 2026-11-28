@@ -4,7 +4,7 @@ title: Ticket format statuses match implement
 type: fix
 breaking: false
 scope: templates
-status: ready-for-agent
+status: in-progress
 spec: none
 depends_on: []
 source: human
@@ -34,10 +34,10 @@ released_in:
 - plugins/odhyp/templates/TICKET-FORMAT.md (change)
 
 ## Acceptance criteria
-- [ ] The diagram has no `needs_info --> ready_for_agent` edge and has a `needs_info --> in_progress` edge.
-- [ ] The diagram and the `resolved` row both allow a person to resolve an `in-progress` ticket.
-- [ ] The `needs-info` row's "Set by" still matches implement (it sets the status and clears it).
-- [ ] `/contract-check` no longer reports either finding.
+- [x] The diagram has no `needs_info --> ready_for_agent` edge and has a `needs_info --> in_progress` edge.
+- [x] The diagram and the `resolved` row both allow a person to resolve an `in-progress` ticket.
+- [x] The `needs-info` row's "Set by" still matches implement (it sets the status and clears it).
+- [x] `/contract-check` no longer reports either finding.
 
 ## Out of scope
 - Any change to `implement/SKILL.md`.
@@ -46,3 +46,5 @@ released_in:
 ## Questions
 
 ## Notes
+- `TICKET-FORMAT.md`: the diagram's `needs_info --> ready_for_agent` edge became `needs_info --> in_progress: answered, /implement`; added `in_progress --> resolved: human fixes it by hand`; the `resolved` row now names a person finishing an `in-progress` ticket by hand after implement's repeated-failures refusal. The `needs-info` row was already right and is unchanged.
+- `/contract-check` is user-invoked only (`disable-model-invocation`), so the last criterion was checked by reading both quoted lines against the new text, not by running it.
