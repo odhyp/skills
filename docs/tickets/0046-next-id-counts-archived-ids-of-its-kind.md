@@ -4,7 +4,7 @@ title: Next ID counts archived tickets and specs of its own kind
 type: fix
 breaking: false
 scope: templates
-status: ready-for-agent
+status: resolved
 spec: none
 depends_on: []
 source: human
@@ -31,8 +31,8 @@ Archived files sit one level deeper, in `tickets/` and `specs/`, so a scan of `r
 - CLAUDE.md (change)
 
 ## Acceptance criteria
-- [ ] Both Next ID lines name `*/tickets/` and `*/specs/` and say to count IDs of the same kind.
-- [ ] `/contract-check` no longer reports this finding.
+- [x] Both Next ID lines name `*/tickets/` and `*/specs/` and say to count IDs of the same kind.
+- [x] `/contract-check` no longer reports this finding.
 
 ## Out of scope
 - Changing the IDs section of TICKET-FORMAT.md or SPEC-FORMAT.md.
@@ -41,3 +41,5 @@ Archived files sit one level deeper, in `tickets/` and `specs/`, so a scan of `r
 ## Questions
 
 ## Notes
+- Replaced the Next ID line in `plugins/odhyp/templates/claude-md-block.md` and in this repo's `CLAUDE.md` odhyp block with the wording under Decisions. Text-only; no tests.
+- `/contract-check` is user-invoked only (`disable-model-invocation`), so the second criterion was checked by hand: both Next ID lines now name the `tickets/` and `specs/` subfolders that `release/SKILL.md` step 6 writes, so the two sides of the finding agree. The next `/contract-check` before release confirms it.
