@@ -4,7 +4,7 @@ title: Record that survey writes the glossary
 type: docs
 breaking: false
 scope: adr
-status: ready-for-human
+status: wontfix
 spec: none
 depends_on: []
 source: human
@@ -44,3 +44,4 @@ This needs a person: only `/odhyp:to-adr` writes ADRs, and only after the user c
 ## Questions
 
 ## Notes
+- Wontfix: dropped by the user. No ADR was recorded, so ADR-0009 and ADR-0010 still don't mention survey, and `/contract-check` will keep reporting this.
