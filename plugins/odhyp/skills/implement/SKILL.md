@@ -2,13 +2,14 @@
 name: implement
 description: Build one ticket, or a direct request such as a review finding or a small refactor, test-first; get it reviewed and commit it. The only odhyp skill that writes code.
 disable-model-invocation: true
-argument-hint: "@<tickets>/NNNN-slug.md | T-NNNN | finding 1 | 1,3 | all | <request>"
+argument-hint: "@<tickets>/NNNN-slug.md | T-NNNN | T-NNNN 1,3 | finding 1 | 1,3 | all | <request>"
 ---
 
 Read the odhyp block in `CLAUDE.md` for the paths and the test and lint commands (No odhyp block: stop and say to run `/odhyp:setup`), and `${CLAUDE_PLUGIN_ROOT}/templates/TICKET-FORMAT.md`.
 
 **Mode** comes from `$ARGUMENTS`:
-- starts with `T-` or `@<tickets>/`, or is empty: **ticket mode**;
+- `T-NNNN` followed by a finding selection (`T-0012 2`, `T-0012 1,3`, `T-0012 all`): **direct mode** on those findings of that ticket (see Direct mode);
+- otherwise starts with `T-` or `@<tickets>/`, or is empty: **ticket mode**;
 - anything else (`finding 1`, `1`, `1,3`, `all`, free text): **direct mode**, for small, well-understood work found in this session.
 
 Each step below says what differs in direct mode.
@@ -41,7 +42,9 @@ After a `needs-info`, `ready-for-human` or `depends_on` refusal, or the open-tic
 
 ### Direct mode
 
-Restate the selected finding(s) from this session, or the request, as one or two lines of expected outcome: the **brief**. A request like `this` means only the session's last `# Shape Summary`, never a `# Diagnosis Summary`; its `## Done when` and `## Tested by` are the brief. State it before building. Keep the scope to what was asked.
+A bare `N` (`2`, `1,3`, `all`) names findings in the most recent numbered findings list in this conversation; after an implement run that is its step 6 report (or MUST-FIX message), which supersedes code-review's own numbering. `T-NNNN N` names findings in that ticket's `Findings (review):` entry under `## Notes`, so it works after a `/clear`; lines marked `(fixed)` are skipped, and `all` means every line not marked `(fixed)`. A number that is missing or marked `(fixed)`, no such entry, or nothing left for `all`: say so and stop. These findings came from a review of T-NNNN, so the commit carries `Refs: T-NNNN` (step 5).
+
+Restate the selected finding(s), or the request, as one or two lines of expected outcome: the **brief**. A request like `this` means only the session's last `# Shape Summary`, never a `# Diagnosis Summary`; its `## Done when` and `## Tested by` are the brief. State it before building. Keep the scope to what was asked.
 
 Ask instead of building when the request is ambiguous; when it has significant architectural implications, send the user to `/shape`.
 
@@ -75,7 +78,7 @@ In direct mode there is no ticket to update; update any existing diagram the wor
 
 Run the odhyp **code-review** skill (`odhyp:code-review`) with the ticket ID as its argument (direct mode: the brief). It reviews the uncommitted diff in a fresh context and returns a verdict and ranked findings; it changes nothing.
 
-- **MUST-FIX:** commit nothing. Add one `Must-fix (review):` entry under `## Notes` for this run, listing each Critical and High finding with its `path:line` and required change. Add the review's open non-blocking findings under `## Notes` as `Findings (review):` with each `path:line`, numbered as in step 6 (into that entry if it exists, continuing the numbering; a second review's are already there). Keep `status: in-progress`, and stop. Tell the user the findings and that the next step is `/implement` on this ticket again. In direct mode: commit nothing, report the findings, say they exist only in this session and a `/clear` loses them, offer `/to-tickets N` (N = the finding numbers) to keep them or `/implement N` to fix them now, and stop.
+- **MUST-FIX:** commit nothing. Add one `Must-fix (review):` entry under `## Notes` for this run, listing each Critical and High finding with its `path:line` and required change. Add the review's open non-blocking findings under `## Notes` as `Findings (review):` with each `path:line`, numbered as in step 6 (into that entry if it exists, continuing the numbering; a second review's are already there). Keep `status: in-progress`, and stop. Tell the user the findings and that the next step is `/implement` on this ticket again; the non-blocking ones can be picked with `/implement N` or `/to-tickets N` now, or `/implement T-NNNN N` or `/to-tickets T-NNNN N` after a `/clear`. In direct mode: commit nothing, report the findings, say they exist only in this session and a `/clear` loses them, offer `/to-tickets N` (N = the finding numbers) to keep them or `/implement N` to fix them now, and stop.
 - **PASS:** in ticket mode, first add this review's open `ticket` findings under `## Notes` as `Findings (review):` with each `path:line`, numbered as in step 6 (into that entry if it exists, continuing the numbering). If there are Medium or Low findings marked `fix now`, apply them (ticket mode: note them under `## Notes`), get the test and lint commands clean as in step 2, and run code-review once more on the new diff. In ticket mode, add that review's non-blocking findings under `## Notes` as `Findings (review):` (or to that entry if it exists), continuing the numbering, before acting on its verdict. Its verdict then decides as above, but a second PASS changes nothing further, and a second MUST-FIX also reports the first review's `ticket` findings to the user. Then, on a PASS, continue to step 5 and commit the diff as reviewed. Whenever findings from both reviews are reported, number them as one list: the first review's open findings first, then the second review's, continuing the count, so each `N` names one finding; applied `fix now` findings get no number.
 
 In ticket mode, when the ticket already has a `Findings (review):` entry from an earlier run, the count, in the ticket and in chat alike, starts after its highest number, so `N` names the same finding in both. A finding already in that entry (same problem in the same file, even if its line moved) is not added again: it keeps its number and its text and `path:line` are updated in place, and it is reported under that number. If this run applies it as `fix now`, append `(fixed)` to the end of its line in that entry instead of updating it, keeping its text and `path:line`; it stays there, so its number stays taken. Like any applied `fix now` finding, it gets no number in chat.
@@ -96,4 +99,4 @@ In direct mode there is no ticket status to set; stage the code, the tests and a
 
 ## 6. Stop
 
-Report the commit hash(es), then one line per `fix now` finding applied, then the open non-blocking findings: the first review's `ticket` findings and every finding of the second review, numbered as one list (step 4). In both modes, when the ticket, its spec (read `## Design` and `## Decisions` both: `## Decisions` holds only changes made during implementation) or the direct brief settled a decision worth keeping that no ADR in the decisions folder (`Decisions:` in the odhyp block) covers, offer `/odhyp:to-adr` in one line; never run it yourself. Then end. The user decides what comes next: `/implement N` or `/to-tickets N` on a finding, `/session-review`, or `/clear`.
+Report the commit hash(es), then one line per `fix now` finding applied, then the open non-blocking findings: the first review's `ticket` findings and every finding of the second review, numbered as one list (step 4). In both modes, when the ticket, its spec (read `## Design` and `## Decisions` both: `## Decisions` holds only changes made during implementation) or the direct brief settled a decision worth keeping that no ADR in the decisions folder (`Decisions:` in the odhyp block) covers, offer `/odhyp:to-adr` in one line; never run it yourself. Then end. The user decides what comes next: `/implement N` or `/to-tickets N` on a finding (this report's numbers supersede code-review's), `/implement T-NNNN N` or `/to-tickets T-NNNN N` for a ticket's `Findings (review):` after a `/clear`, `/session-review`, or `/clear`.

@@ -4,7 +4,7 @@ title: One numbering for findings, also after clear
 type: fix
 breaking: false
 scope: skills
-status: ready-for-agent
+status: resolved
 spec: none
 depends_on: []
 source: human
@@ -40,9 +40,9 @@ released_in:
 - plugins/odhyp/skills/to-tickets/SKILL.md (change)
 
 ## Acceptance criteria
-- [ ] implement's mode rule and direct mode accept `T-NNNN N` and read the findings from that ticket's `Findings (review):` entry.
-- [ ] to-tickets' Input accepts `T-NNNN N` the same way, with `source: code-review` and `parent: T-NNNN`.
-- [ ] Both skills say a bare `N` means the most recent numbered findings list, and that implement's report supersedes code-review's.
+- [x] implement's mode rule and direct mode accept `T-NNNN N` and read the findings from that ticket's `Findings (review):` entry.
+- [x] to-tickets' Input accepts `T-NNNN N` the same way, with `source: code-review` and `parent: T-NNNN`.
+- [x] Both skills say a bare `N` means the most recent numbered findings list, and that implement's report supersedes code-review's.
 - [ ] `/contract-check` no longer reports these two findings.
 
 ## Out of scope
@@ -52,3 +52,12 @@ released_in:
 ## Questions
 
 ## Notes
+- implement: new first mode rule sends `T-NNNN <selection>` to direct mode; Direct mode now defines bare `N` (most recent numbered list, implement's report superseding code-review's) and `T-NNNN N` (read from `Findings (review):`, `(fixed)` skipped, missing/fixed number stops); MUST-FIX message and step 6 name both forms; argument-hint updated.
+- to-tickets: Input gains the `T-NNNN N` form with `source: code-review`, `parent: T-NNNN`; bare `N` rule added; Context may quote the ticket's finding line; argument-hint updated.
+- Criterion 4 is unchecked: `/contract-check` is user-invoked only (`disable-model-invocation`), so it was not run here. The cited lines were rechecked by hand; run `/contract-check` before `/odhyp:release` to confirm.
+- Fix now (review): both skills also stop when the ticket has no `Findings (review):` entry or `all` has nothing left.
+- Findings (review):
+  1. A direct run on `T-NNNN N` never marks the fixed line `(fixed)`, so a later `T-NNNN all` repeats it — `plugins/odhyp/skills/implement/SKILL.md:45`
+  2. The ticket-mode MUST-FIX message offers `/implement N` / `/implement T-NNNN N` while the blocked diff is uncommitted, so a direct run could commit it; offer only `/to-tickets`, or `/implement T-NNNN N` once the ticket is committed — `plugins/odhyp/skills/implement/SKILL.md:81`
+  3. `/to-tickets T-NNNN N` leaves the source line unmarked, so a later `T-NNNN all` duplicates it (same cause as 1) — `plugins/odhyp/skills/to-tickets/SKILL.md:15`
+  4. Criterion 4 unchecked until the user runs `/contract-check` — `docs/tickets/0050-one-numbering-for-findings-after-clear.md:46`
