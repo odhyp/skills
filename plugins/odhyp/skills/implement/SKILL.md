@@ -38,11 +38,11 @@ With no argument and no eligible ticket, change nothing and stop:
 - no open tickets (every ticket is `resolved` or `wontfix`): say so and point to `/shape` for new work;
 - otherwise: list each open ticket with the refusal reason above that blocks it.
 
-After a `needs-info`, `ready-for-human` or `depends_on` refusal, or the open-ticket list, add one line: to drop a blocking ticket instead, set `status: wontfix` in its file with the reason under `## Notes`, and commit.
+After a `needs-info`, `ready-for-human` or `depends_on` refusal, or the open-ticket list, add one line: to drop a blocking ticket instead, set `status: wontfix` in its file with the reason under `## Notes` (for a `depends_on` refusal, also remove its ID from this ticket's `depends_on`, since only `resolved` satisfies a dependency), and commit.
 
 ### Direct mode
 
-A bare `N` (`2`, `1,3`, `all`) names findings in the most recent numbered findings list in this conversation; after an implement run that is its step 6 report (or MUST-FIX message), which supersedes code-review's own numbering. `T-NNNN N` names findings in that ticket's `Findings (review):` entry under `## Notes`, so it works after a `/clear`; lines marked `(fixed)` are skipped, and `all` means every line not marked `(fixed)`. A number that is missing or marked `(fixed)`, no such entry, or nothing left for `all`: say so and stop. These findings came from a review of T-NNNN, so the commit carries `Refs: T-NNNN` (step 5).
+A bare `N` (`2`, `1,3`, `all`) names findings in the most recent numbered findings list in this conversation; after an implement run that is its step 6 report (or MUST-FIX message), which supersedes code-review's own numbering. `T-NNNN N` names findings in that ticket's `Findings (review):` entry under `## Notes`, so it works after a `/clear`; lines marked `(fixed)` are skipped, and `all` means every line not marked `(fixed)`. A number that is missing or marked `(fixed)`, no such entry, or nothing left for `all`: say so and stop. These findings came from a review of T-NNNN, so the commit carries `Refs: T-NNNN` (step 5). Whenever the findings came from a review of a ticket (either form), refuse and stop unless that ticket is `resolved`. When it is `wontfix`, say it was dropped, so its findings need `/to-tickets` or a new request. Otherwise its work is not committed yet, and a direct run would build on, and could commit, the blocked diff; say to finish it with `/implement T-NNNN` first.
 
 Restate the selected finding(s), or the request, as one or two lines of expected outcome: the **brief**. A request like `this` means only the session's last `# Shape Summary`, never a `# Diagnosis Summary`; its `## Done when` and `## Tested by` are the brief. State it before building. Keep the scope to what was asked.
 
@@ -72,7 +72,7 @@ In direct mode: unclear → ask the user and stop; too big → stop and suggest 
 - If the work proved the spec wrong, add an entry under the spec's `## Decisions`: `date · T-NNNN · what changed and why`.
 - Check off the acceptance criteria and append to `## Notes` what was done and anything a later reader needs.
 
-In direct mode there is no ticket to update; update any existing diagram the work makes wrong, and add an entry under the `## Decisions` of any spec the work proves wrong: `date · what changed and why` (put `T-NNNN ·` after the date only when the findings came from a review of that ticket).
+In direct mode there is no ticket to update (except the `(fixed)` marks in step 5); update any existing diagram the work makes wrong, and add an entry under the `## Decisions` of any spec the work proves wrong: `date · what changed and why` (put `T-NNNN ·` after the date only when the findings came from a review of that ticket).
 
 ## 4. Review
 
@@ -95,7 +95,7 @@ Refs: T-NNNN
 
 `type`, `scope` and `!` (only when `breaking: true`) come from the ticket. Commit to the current branch.
 
-In direct mode there is no ticket status to set; stage the code, the tests and any diagram, spec or glossary files. Pick `type` and `scope` from the change and commit `type(scope): subject` with no `Refs:` footer, unless the findings came from a review of ticket T-NNNN: then add `Refs: T-NNNN`. Findings that share type and scope share one commit; otherwise one commit each.
+In direct mode there is no ticket status to set; stage the code, the tests and any diagram, spec or glossary files. Pick `type` and `scope` from the change and commit `type(scope): subject` with no `Refs:` footer, unless the findings came from a review of ticket T-NNNN: then add `Refs: T-NNNN`, and, for each applied finding that has a line in that ticket's `Findings (review):` entry, append `(fixed)` to the end of that line and stage the ticket file in the same commit, so a later `T-NNNN all` skips them. Findings that share type and scope share one commit; otherwise one commit each.
 
 ## 6. Stop
 
