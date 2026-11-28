@@ -66,6 +66,9 @@ Dependencies are not a status: `implement` refuses to start until every `depends
 stateDiagram-v2
     [*] --> ready_for_agent
     [*] --> ready_for_human
+    [*] --> needs_info: setup import
+    [*] --> resolved: setup import
+    [*] --> wontfix: setup import
     ready_for_agent --> in_progress: /implement
     in_progress --> resolved: done + committed
     in_progress --> resolved: human fixes it by hand
