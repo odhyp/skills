@@ -29,7 +29,7 @@ depends_on: [T-0017]      # or []
 source: to-tickets        # to-tickets | diagnose | code-review | implement | session-review | human
 parent: none              # ticket this was split from or follows up, or none
 diagrams: [architecture]  # diagram files this changes (no extension), or []
-released_in:              # set by /release
+released_in:              # set by /release, or by setup on imported done items
 ---
 ```
 
