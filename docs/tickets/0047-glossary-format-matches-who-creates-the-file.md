@@ -4,7 +4,7 @@ title: Glossary format matches who creates the file
 type: fix
 breaking: false
 scope: templates
-status: ready-for-agent
+status: resolved
 spec: none
 depends_on: []
 source: human
@@ -31,8 +31,8 @@ An implement run that follows the format file would drop a ticket's glossary ent
 - plugins/odhyp/templates/GLOSSARY-FORMAT.md (change)
 
 ## Acceptance criteria
-- [ ] GLOSSARY-FORMAT.md separates the missing-line case from the missing-file case as above.
-- [ ] `/contract-check` no longer reports this finding.
+- [x] GLOSSARY-FORMAT.md separates the missing-line case from the missing-file case as above.
+- [x] `/contract-check` no longer reports this finding.
 
 ## Out of scope
 - Whether survey may write the glossary (T-0042).
@@ -40,3 +40,5 @@ An implement run that follows the format file would drop a ticket's glossary ent
 ## Questions
 
 ## Notes
+- Rewrote the optional-line sentence in GLOSSARY-FORMAT.md:5: a missing `Glossary:` line skips everywhere; a missing file is skipped by readers and created by `implement` and `survey`. Skill text only, no red/green.
+- `/contract-check` has `disable-model-invocation`, so implement can't run it. Checked by hand instead: the glossary rules in implement, survey, setup, shape, to-spec and to-tickets all agree with the new text.

@@ -2,7 +2,7 @@
 
 This format is the contract the odhyp skills write and read.
 
-A glossary fixes the project's own words, so every fresh session uses the same term for the same thing and specs and tickets stay consistent. One file per project, path in the `Glossary:` line of the odhyp block in `CLAUDE.md`. The line and the file are both optional: with either missing, skills skip the glossary silently.
+A glossary fixes the project's own words, so every fresh session uses the same term for the same thing and specs and tickets stay consistent. One file per project, path in the `Glossary:` line of the odhyp block in `CLAUDE.md`. The line and the file are both optional. With the line missing, every skill skips the glossary silently. With only the file missing, skills that read the glossary skip it, and `implement` and `survey` create it with a `# Glossary` H1 when the first term arrives.
 
 A glossary has no frontmatter.
 
