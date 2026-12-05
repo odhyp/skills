@@ -67,7 +67,7 @@ A decision **Survey** finds in the code with no stated reason, given as one line
 _Avoid_: draft ADR, proposal
 
 **Direct mode**:
-The way `implement` builds small, well-understood work found in this session from a **Brief** with no **Ticket**; it never creates one.
+The way `implement` builds small, well-understood work from a **Brief** with no **Ticket**: work found in this session, or a ticket's recorded review findings named as `T-NNNN N`, which survive a `/clear`; it never creates a ticket.
 _Avoid_: quick mode, ad-hoc mode
 
 ### Project
