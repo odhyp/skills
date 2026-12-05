@@ -11,7 +11,7 @@ Read the odhyp block in `CLAUDE.md` for the paths (No odhyp block: stop and say 
 
 **Input:** one of
 - the spec `$ARGUMENTS` (S-NNNN);
-- findings selected from this conversation, from `session-review`, `code-review`, `diagnose` or `implement` (e.g. `$ARGUMENTS` = `2`, `1,3` or `all`): a bare `N` names findings in the most recent numbered findings list in this conversation; after an implement run that is its report, which supersedes code-review's own numbering. A finding that also has a line in a ticket's `Findings (review):` entry marked `(fixed)` or `(ticketed T-MMMM)` is refused as below, and `all` leaves it out;
+- findings selected from this conversation, from `session-review`, `code-review`, `diagnose`, `implement` or a contract check (e.g. `$ARGUMENTS` = `2`, `1,3` or `all`): a bare `N` names findings in the most recent numbered findings list in this conversation; after an implement run that is its report, which supersedes code-review's own numbering. A finding that also has a line in a ticket's `Findings (review):` entry marked `(fixed)` or `(ticketed T-MMMM)` is refused as below, and `all` leaves it out;
 - `T-NNNN N` (e.g. `T-0012 2`, `T-0012 1,3`, `T-0012 all`): findings from that ticket's `Findings (review):` entry under `## Notes`, so it works after a `/clear`; lines marked `(fixed)` or `(ticketed T-MMMM)` are skipped, and `all` means every unmarked line. A number that is missing or marked either way, no such entry, or nothing left for `all`: say so and stop. These get `source: code-review` and `parent: T-NNNN`;
 - otherwise the small change agreed earlier in this conversation.
 
