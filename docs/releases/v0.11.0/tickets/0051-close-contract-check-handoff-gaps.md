@@ -10,7 +10,7 @@ depends_on: []
 source: code-review
 parent: none
 diagrams: []
-released_in:
+released_in: v0.11.0
 ---
 
 ## Context

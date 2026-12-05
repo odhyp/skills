@@ -5,6 +5,30 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-05
+
+### Added
+
+- A dev-only `/contract-check` skill in this repo reports drift between the odhyp skills. It is not part of the installed plugin.
+
+### Fixed
+
+- `implement` and `to-tickets` add split-off tickets to their spec's `tickets` list instead of overwriting it, and discarding code changes keeps ticket and spec edits (T-0038).
+- A MUST-FIX review keeps every finding in the ticket, numbered on from the saved list, and a later run that applies one marks it `(fixed)` (T-0039).
+- TICKET-FORMAT statuses match what `implement` writes (T-0040).
+- `diagnose` perf findings follow the fix-ticket rules (T-0041).
+- The glossary no longer drifts in `diagram`, `ship` and direct mode (T-0043).
+- `code-review` passes untested docs and skill-text criteria (T-0044).
+- `release` marks only specs whose tickets are all done (T-0045).
+- Next ID counts archived tickets and specs of its own kind (T-0046).
+- GLOSSARY-FORMAT separates a missing glossary line from a missing file (T-0047).
+- The ticket state diagram shows imported statuses (T-0048).
+- `diagnose` tags where each finding's fix belongs (T-0049).
+- Findings keep one numbering after `/clear`, and a MUST-FIX review offers only `to-tickets` (T-0050).
+- Handoff gaps found by the contract check are closed: direct `implement` on a ticket's findings, dropped dependencies, setup imports, `needs-info` and `diagnose` cases, and must-fix numbering (T-0051).
+
+Release notes: [docs/releases/v0.11.0](docs/releases/v0.11.0/RELEASE.md)
+
 ## [0.10.1] - 2026-11-27
 
 ### Fixed

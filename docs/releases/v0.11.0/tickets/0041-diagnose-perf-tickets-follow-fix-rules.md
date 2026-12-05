@@ -10,7 +10,7 @@ depends_on: [T-0039, T-0040]
 source: human
 parent: none
 diagrams: []
-released_in:
+released_in: v0.11.0
 ---
 
 ## Context
