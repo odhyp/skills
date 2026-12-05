@@ -4,7 +4,7 @@ title: Close contract-check handoff gaps
 type: fix
 breaking: false
 scope: skills
-status: ready-for-agent
+status: resolved
 spec: none
 depends_on: []
 source: code-review
@@ -43,7 +43,7 @@ released_in:
    ADR-0008 keeps the frontmatter locked only because the odhyp skills parse it, so a field no skill reads has no reason to exist.
 
 ## Decisions that apply
-- 1: When to-tickets writes a ticket from a `T-NNNN N` finding, on approval it appends `(ticketed T-MMMM)` to the end of that finding's line in T-NNNN's `Findings (review):` entry and stages T-NNNN's file in the same commit. to-tickets and implement skip lines marked `(fixed)` or `(ticketed T-MMMM)` alike: a number marked either way is refused, and `all` takes only unmarked lines. Same for a bare `N` whose finding also has a line in a ticket's `Findings (review):` entry.
+- 1: When to-tickets writes a ticket from a `T-NNNN N` finding, on approval it appends `(ticketed T-MMMM)` to the end of that finding's line in T-NNNN's `Findings (review):` entry and stages T-NNNN's file in the same commit. (Narrowed to `resolved` tickets, see Notes.) to-tickets and implement skip lines marked `(fixed)` or `(ticketed T-MMMM)` alike: a number marked either way is refused, and `all` takes only unmarked lines. Same for a bare `N` whose finding also has a line in a ticket's `Findings (review):` entry.
 - 2: to-tickets step 5: when the input was findings from a numbered list in this conversation and that list has findings this run did not ticket and that were not already applied, list their numbers and say to run their next skill (e.g. `/implement N`) before any `/clear`, since they exist only in this session. Findings that also sit in a ticket's `Findings (review):` entry may instead use `T-NNNN N` after the `/clear`.
 - 3: diagnose writes `### Failing test to write first` as `none (no testable behaviour)` for `CLAUDE.md` and `odhyp skill` findings, and a real test only for `code` findings. to-tickets copies it as is; implement skips red/green when it reads `none`.
 - 4: TICKET-FORMAT says the types are the commit types except `revert`, which tickets never use (a revert is a commit, not planned work). Do not add a `revert` row.
@@ -59,14 +59,14 @@ released_in:
 - GLOSSARY.md (change, only if a term such as Direct mode or Finding states the skipped markers)
 
 ## Acceptance criteria
-- [ ] to-tickets marks each `T-NNNN N` finding it tickets `(ticketed T-MMMM)` in T-NNNN's file and commits that file with the tickets.
-- [ ] to-tickets and implement both skip `(fixed)` and `(ticketed …)` lines, for a named number and for `all`.
-- [ ] to-tickets step 5 names unticketed findings from the same list and says to handle them before `/clear`.
-- [ ] diagnose writes `none (no testable behaviour)` as the failing test for `CLAUDE.md` and `odhyp skill` findings, and implement skips red/green on `none`.
-- [ ] TICKET-FORMAT no longer claims the types are identical to commit types, and says `revert` is excluded.
-- [ ] implement and code-review read a non-`none` `parent:` ticket as background, and TICKET-FORMAT says so.
-- [ ] `sh tests/commit-msg.test.sh`, `claude plugin validate .` and `claude plugin validate plugins/odhyp` pass.
-- [ ] `/contract-check` no longer reports findings 1–5.
+- [x] to-tickets marks each `T-NNNN N` finding it tickets `(ticketed T-MMMM)` in T-NNNN's file and commits that file with the tickets, when T-NNNN is `resolved` (narrowed, see Notes).
+- [x] to-tickets and implement both skip `(fixed)` and `(ticketed …)` lines, for a named number and for `all`.
+- [x] to-tickets step 5 names unticketed findings from the same list and says to handle them before `/clear`.
+- [x] diagnose writes `none (no testable behaviour)` as the failing test for `CLAUDE.md` and `odhyp skill` findings, and implement skips red/green on `none`.
+- [x] TICKET-FORMAT no longer claims the types are identical to commit types, and says `revert` is excluded.
+- [x] implement and code-review read a non-`none` `parent:` ticket as background, and TICKET-FORMAT says so.
+- [x] `sh tests/commit-msg.test.sh`, `claude plugin validate .` and `claude plugin validate plugins/odhyp` pass.
+- [x] `/contract-check` no longer reports findings 1–5.
 
 ## Out of scope
 - The weaker wording gaps the check left out (`released_in` on `wontfix` tickets, the glossary's "this session only" wording for direct mode).
@@ -75,3 +75,20 @@ released_in:
 ## Questions
 
 ## Notes
+- Done: to-tickets marks ticketed findings `(ticketed T-MMMM)` (step 4 item 2) and stages the marked ticket file; to-tickets and implement skip `(fixed)` and `(ticketed …)` lines for a named number, `all`, and a bare `N` that also has a marked line. The marking covers any finding with a line in a ticket's `Findings (review):` entry, not only `T-NNNN N`, matching how implement writes `(fixed)`, so a bare-`N` ticket cannot be duplicated by a later `T-NNNN all`.
+- to-tickets step 5 lists the unticketed, unapplied findings of the same list before the `/clear` advice.
+- diagnose writes `none (no testable behaviour)` for `CLAUDE.md` and `odhyp skill` findings; to-tickets copies it as is; implement skips red/green on `none`.
+- TICKET-FORMAT: types are the commit types except `revert`; `parent` gets a description and comment saying implement and code-review read it as background.
+- GLOSSARY.md unchanged: no term states the skipped markers.
+- Superseded by the "Must-fix resolved" line below: the `/contract-check` rerun (last criterion). It is a dev-only skill this run could not invoke; run it before `/odhyp:release` as CLAUDE.md requires.
+- Must-fix (review): 1. `docs/tickets/0051-close-contract-check-handoff-gaps.md:69`: the last acceptance criterion is unmet. Run `/contract-check`, then check the box if findings 1–5 are gone, or record which still show.
+- Findings (review):
+  1. `plugins/odhyp/skills/implement/SKILL.md:84`: a re-review updates a repeated finding's line in place and can strip its `(ticketed T-MMMM)` mark. Leave `(ticketed …)` lines as they are and do not report them again, as for `(fixed)`. (Medium, fix now) (fixed)
+  2. `plugins/odhyp/skills/to-tickets/SKILL.md:50`: marking an `in-progress` ticket commits its unfinished edits (status, checked boxes, Must-fix notes) in the `docs(tickets)` commit. This needs a design call: mark only `resolved` tickets, or leave the mark to implement's commit. (Medium, ticket) (fixed)
+  3. `plugins/odhyp/skills/implement/SKILL.md:84`: a `(fixed)` finding that a later review finds again is dropped silently. Keep hiding `(ticketed T-MMMM)` repeats, but add a repeated `(fixed)` problem as a new numbered finding. (Medium, fix now) (fixed)
+  4. `docs/tickets/0051-close-contract-check-handoff-gaps.md:46`: Decision 1 still states the unconditional marking rule. Add "(narrowed to `resolved` tickets, see Notes)". (Low, fix now) (fixed)
+  5. `plugins/odhyp/skills/implement/SKILL.md:84`: the general rule ("is not added again") is stated before its marked-line exceptions. Begin it with "Unless its line is marked (see below),". (Low, fix now)
+- Applied review findings 1 and 2 (user chose to fold them into this ticket): implement leaves `(fixed)` and `(ticketed …)` lines as they are on a re-review; to-tickets marks and stages a reviewed ticket's file only when that ticket is `resolved`, otherwise leaves it unmarked and says so. This narrows Decision 1 (user's call, 2026-12-05): an unresolved ticket's file holds its uncommitted work and must not be committed by to-tickets.
+- Fix now (second review): implement's MUST-FIX advice warns that ticketing findings of an unresolved ticket leaves their lines unmarked; the marked-line sentence moved after the `fix now` sentence; to-tickets step 5 reports unmarked lines; criterion 1 reworded to the narrowed rule.
+- Must-fix resolved: the user ran `/contract-check` on 2026-12-05; it reports that findings 1–5 no longer show. Its new findings are handled outside this ticket.
+- Fix now (third review): a repeated `(fixed)` problem is reported as a new finding (findings 3 and 4 applied; also contract-check finding 1); Decision 1 notes the narrowing; the stale "Not done here" line marked superseded.

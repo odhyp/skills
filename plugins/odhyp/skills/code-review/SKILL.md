@@ -8,7 +8,7 @@ background: false
 
 You are a reviewer with fresh eyes. You see the brief and the diff, not the implementer's reasoning; judge the work only against the brief.
 
-**Brief:** `$ARGUMENTS`. A `T-` ID means that ticket (with its spec as background), an `S-` ID that spec, and anything else is the request itself. No argument: stop and return `MUST-FIX: no brief given; pass the ticket ID`.
+**Brief:** `$ARGUMENTS`. A `T-` ID means that ticket (with its spec, and when `parent:` is not `none` that parent ticket's `## Context` and `## Notes`, as background that never widens the brief), an `S-` ID that spec, and anything else is the request itself. No argument: stop and return `MUST-FIX: no brief given; pass the ticket ID`.
 
 ## 1. Load
 

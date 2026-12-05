@@ -41,6 +41,6 @@ Revert any temporary logging, then print:
 
 - **Findings:** one per distinct root cause, numbered from 1; a single bug is finding 1.
 - **Tag:** each finding's title ends with where its fix belongs: `` `code` `` (the project's code or tests), `` `CLAUDE.md` `` (a missing or wrong line in the project's instructions), or `` `odhyp skill` `` (the odhyp skill text or templates).
-- `### Reproduction`: the red command or exact steps. `### Failing test to write first`: the test that goes red on this bug and green once fixed. `### Constraints`: code that must not change and callers that depend on the behaviour; `none` when there are none.
+- `### Reproduction`: the red command or exact steps. `### Failing test to write first`: for a `code` finding, the test that goes red on this bug and green once fixed; for a `CLAUDE.md` or `odhyp skill` finding, `none (no testable behaviour)`. `### Constraints`: code that must not change and callers that depend on the behaviour; `none` when there are none.
 - **Next step:** `/implement N` (or `/implement all`) for findings whose fix is small, clear and not architectural, the bar of `implement`'s direct mode; `/to-tickets N` for the rest; one line each when the findings are mixed. Add that the summary exists only in this session, so run the next skill before any `/clear`.
 - **An `odhyp skill` finding outside the odhyp repo** (no `plugins/odhyp/.claude-plugin/plugin.json` at the repo root): the installed plugin is read-only, so offer only `/to-tickets N` for it.

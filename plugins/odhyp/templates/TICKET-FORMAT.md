@@ -27,7 +27,7 @@ status: ready-for-agent   # see Statuses
 spec: S-0005              # or none
 depends_on: [T-0017]      # or []
 source: to-tickets        # to-tickets | diagnose | code-review | implement | session-review | human
-parent: none              # ticket this was split from or follows up, or none
+parent: none              # ticket this was split from or follows up (implement and code-review read it as background), or none
 diagrams: [architecture]  # diagram files this changes (no extension), or []
 released_in:              # set by /release, or by setup on imported done items
 ---
@@ -35,11 +35,13 @@ released_in:              # set by /release, or by setup on imported done items
 
 No dates (git has them), no assignee (status covers it), no priority.
 
+`parent` names the ticket this one was split from or follows up. When it is not `none`, implement and code-review read that ticket's `## Context` and `## Notes` as background, like the spec; it never widens this ticket's scope.
+
 `title` is plain text: no `:` or `#`, it starts with a letter or digit, and it is not a lone YAML keyword, number or date (such as `true`, `yes`, `no`, `on`, `null`, `1.0`, `2026-11-24`), so YAML reads it unquoted as text. Reword to fit (`Walking skeleton — source in, diagram out`), never quote.
 
 ## Types
 
-Identical to commit types.
+The commit types, except `revert`: a revert is a commit, not planned work, so no ticket uses it.
 
 | type | SemVer bump |
 |---|---|
