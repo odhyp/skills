@@ -4,7 +4,7 @@ title: Implement reports saved memories the ticket makes wrong
 type: fix
 breaking: false
 scope: skills
-status: ready-for-agent
+status: resolved
 spec: none
 depends_on: []
 source: session-review
@@ -43,9 +43,9 @@ propose, not delete silently.
 - plugins/odhyp/skills/implement/SKILL.md (change)
 
 ## Acceptance criteria
-- [ ] Step 3 of `plugins/odhyp/skills/implement/SKILL.md` has a memory bullet that follows the decisions above.
-- [ ] Step 6 says how stale memories are reported and that applying the change needs the user's OK.
-- [ ] Nothing in the skill tells the agent to write, edit or delete memory files on its own.
+- [x] Step 3 of `plugins/odhyp/skills/implement/SKILL.md` has a memory bullet that follows the decisions above.
+- [x] Step 6 says how stale memories are reported and that applying the change needs the user's OK.
+- [x] Nothing in the skill tells the agent to write, edit or delete memory files on its own.
 
 ## Out of scope
 - Checking memories in `release`, `code-review` or `session-review`.
@@ -54,3 +54,6 @@ propose, not delete silently.
 ## Questions
 
 ## Notes
+- Step 3 gains a **Memory** bullet: read the memory files whose `MEMORY.md` line touches the changed area, note stale ones, never write memory files. Direct mode points to it. Step 6 lists each stale memory in one line and applies a change only on the user's OK.
+- Review fix now: the check reads the memory file itself, since an index line can omit the stale detail (Gemi's "Docker runs only the DB" did not mention Postgres or `127.0.0.1:5432`).
+- Not checked: whether applying a memory change after the user's OK gets past Claude Code's auto-mode classifier in a real run.
