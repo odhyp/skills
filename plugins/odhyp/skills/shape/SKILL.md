@@ -30,7 +30,7 @@ From the request and a quick look at the code, say in one line whether this is a
 Interview relentlessly in **rounds of at most 3 questions**, walking each branch of the design until every decision it depends on is settled.
 
 - Ask only questions that do not depend on each other; a question that hangs on another one still open waits for the next round.
-- Number each question, give your recommended answer and why, and word it so "yes" accepts the recommendation.
+- Number each question, give your recommended answer and why, and word it so "yes" accepts the recommendation (a question with prototype or code-shape variants is answered by letter).
 - When the codebase can answer a question, read the code instead of asking.
 - Cover, as they apply:
   - **Feature:** the problem and who has it, what done looks like, scope edges (what is explicitly out), behaviour in edge and failure cases, data and interfaces touched, how it will be tested, and what it could break.
@@ -92,7 +92,7 @@ Print each grilling round in this shape:
 ```
 
 - Each question gets its own heading; the recommendation goes on its own line below it.
-- Lettered options appear in Explore rounds only, and the user answers like `1b, 2a`. In grilling rounds "yes" accepts the recommendation.
+- Lettered options appear in Explore rounds, and in a grilling question only as its prototype or code-shape variants (see Prototypes); the user answers like `1b, 2a`. Otherwise, in grilling rounds "yes" accepts the recommendation.
 - After the questions, add at most two lines on risk or anything not checked.
 
 Print the summary in this shape:
