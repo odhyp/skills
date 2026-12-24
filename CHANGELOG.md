@@ -5,6 +5,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-24
+
+### Added
+
+- Light tickets: small changes get a short ticket body instead of the full template (T-0053).
+- Acceptance criteria check structure rather than counts, and line numbers and counts quoted in a ticket carry the date they were written (T-0054).
+- `shape` offers throw-away prototypes when a choice is visual.
+
+### Fixed
+
+- `implement` reports saved memories that the ticket makes wrong (T-0052).
+- `implement` skips the evidence re-check when it resumes a ticket.
+- `shape` lets grilling questions that offer variants be answered with a letter, in either case.
+
+Release notes: [docs/releases/v0.12.0](docs/releases/v0.12.0/RELEASE.md)
+
 ## [0.11.0] - 2026-12-05
 
 ### Added
