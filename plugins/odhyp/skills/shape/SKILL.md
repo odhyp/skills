@@ -7,7 +7,7 @@ argument-hint: "[an idea, a problem, or a change]"
 
 Planned work, the features and changes the user decides to make, starts here, and so does an idea the user cannot yet put into words. Findings from `session-review` or `code-review`, and small explicit requests, may go straight to `/implement`, whose direct mode sends ambiguous or architectural requests back here. A bug whose cause is unknown does not: send it to `diagnose` instead, since there is nothing to shape until the cause is known.
 
-This skill writes no specs, tickets or code. Its only output besides the agreement is diagrams, in step 4.
+This skill writes no specs, tickets or code. Its only output besides the agreement is diagrams, in step 4, and throw-away prototypes, in step 3, which it deletes before the summary.
 
 **Glossary:** read the odhyp block in `CLAUDE.md` only for its `Glossary:` line; a missing block does not stop this skill. With the line present and its file existing, read `${CLAUDE_PLUGIN_ROOT}/templates/GLOSSARY-FORMAT.md`, then the file, and use its terms, never an `_Avoid_` word, in your questions and the summary. When the line or the file is missing, skip the glossary silently.
 
@@ -35,6 +35,16 @@ Interview relentlessly in **rounds of at most 3 questions**, walking each branch
 - Cover, as they apply:
   - **Feature:** the problem and who has it, what done looks like, scope edges (what is explicitly out), behaviour in edge and failure cases, data and interfaces touched, how it will be tested, and what it could break.
   - **Small change:** what done looks like, what it could break, and how it will be tested. Add an item from the feature list only when the code shows it applies; always add edge and failure cases when the change copies a pattern from elsewhere in the codebase or adds a loop.
+
+### Prototypes
+
+When the user asks, when a question is hard to settle in words, or when it is a UI/UX choice that needs to be seen, offer a prototype in one line under that question. Build one only on a yes.
+
+- **Visual choice:** copy `${CLAUDE_PLUGIN_ROOT}/templates/prototype.html` to the session's scratch directory, or the OS temp directory when there is none, never inside the repo. Fill one `<section class="variant">` per option, lettered A, B, C… in order, with the app's colors and fonts copied into the file, and give the user its path. The pill at the bottom center switches variants with its arrows or the ← and → keys.
+- **Code-shape choice** (API style, data model, how a call site reads): no prototype; put the variants in the question as short code blocks labeled A, B, C.
+- The user asks for changes in chat by letter: a changed variant keeps its letter, a new one is appended and takes the next letter.
+- When the user picks a letter or the question is dropped, delete the file and record the pick and its reason as that question's decision. Before printing the summary, delete any prototype file this session left.
+- A prototype is never handed to `implement`: only the decision carries forward.
 
 **Done when** every branch is resolved and the user agrees with a summary you give.
 

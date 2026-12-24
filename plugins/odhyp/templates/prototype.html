@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype: QUESTION</title>
+<style>
+  /* Shared styles copied from the app: colors, fonts, spacing. Scope a variant's own styles under its #id. */
+  body { margin: 0; font-family: system-ui, sans-serif; }
+  .variant { min-height: 100vh; padding-bottom: 5rem; box-sizing: border-box; }
+  .variant[hidden] { display: none; }
+</style>
+</head>
+<body>
+
+<!-- One <section class="variant"> per option, in letter order: the first is A. A changed option is edited in place; a new one is appended. -->
+<section class="variant" id="variant-a" data-name="NAME A">
+</section>
+
+<section class="variant" id="variant-b" data-name="NAME B">
+</section>
+
+<script>
+// Throw-away prototype: no edits below this line.
+(() => {
+  const variants = [...document.querySelectorAll('.variant')];
+  const letter = i => String.fromCharCode(65 + i);
+  const host = document.createElement('div');
+  document.body.append(host);
+  // Shadow DOM keeps the variants' styles off the pill.
+  const root = host.attachShadow({ mode: 'open' });
+  root.innerHTML = `
+    <style>
+      nav { position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); z-index: 2147483647;
+            display: flex; align-items: center; gap: .5rem; padding: .4rem .6rem; border-radius: 999px;
+            background: #111; color: #fff; font: 14px/1.2 system-ui, sans-serif; box-shadow: 0 4px 16px rgba(0,0,0,.3); }
+      button { all: unset; cursor: pointer; width: 2rem; height: 2rem; border-radius: 50%; text-align: center; line-height: 2rem; font-size: 1.1rem; }
+      button:hover, button:focus-visible { background: #333; outline: 2px solid #fff; }
+      span { min-width: 10rem; text-align: center; white-space: nowrap; }
+    </style>
+    <nav aria-label="Prototype variants">
+      <button type="button" aria-label="Previous variant">&lsaquo;</button>
+      <span aria-live="polite"></span>
+      <button type="button" aria-label="Next variant">&rsaquo;</button>
+    </nav>`;
+  const [prev, next] = root.querySelectorAll('button');
+  const label = root.querySelector('span');
+  let current = 0;
+
+  function show(i) {
+    current = (i + variants.length) % variants.length;
+    variants.forEach((v, j) => { v.hidden = j !== current; });
+    const name = variants[current].dataset.name || '';
+    label.textContent = `${letter(current)} · ${name} (${current + 1}/${variants.length})`;
+    history.replaceState(null, '', '#' + letter(current));
+  }
+
+  const fromHash = () => {
+    const i = location.hash.slice(1).toUpperCase().charCodeAt(0) - 65;
+    return i >= 0 && i < variants.length ? i : 0;
+  };
+
+  prev.addEventListener('click', () => show(current - 1));
+  next.addEventListener('click', () => show(current + 1));
+  document.addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.target.closest('input, textarea, select, [contenteditable]')) return;
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
+  });
+  window.addEventListener('hashchange', () => show(fromHash()));
+  show(fromHash());
+})();
+</script>
+</body>
+</html>

@@ -70,6 +70,10 @@ _Avoid_: issue, remark
 A decision **Survey** finds in the code with no stated reason, given as one line in its report for `/odhyp:to-adr` and never written as a file.
 _Avoid_: draft ADR, proposal
 
+**Prototype**:
+A throw-away HTML page of variants with a pill to switch between them, built by **Shape** to settle a visual choice and deleted once it is settled.
+_Avoid_: mockup, sample, demo
+
 **Direct mode**:
 The way `implement` builds small, well-understood work from a **Brief** with no **Ticket**: work found in this session, or a ticket's recorded review findings named as `T-NNNN N`, which survive a `/clear`; it never creates a ticket.
 _Avoid_: quick mode, ad-hoc mode
