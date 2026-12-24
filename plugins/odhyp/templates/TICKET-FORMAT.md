@@ -115,6 +115,8 @@ What NOT to build here.
 **Diagnose tickets** (`source: diagnose`, `type: fix` or `perf`), which `to-tickets` writes from a diagnose finding, add four sections right after `## Context`: `## Reproduction`, `## Expected / Actual`, `## Root cause`, `## Failing test to write first`.
 **Trivial-bug `fix` tickets** (cause known without a diagnosis) skip those four and state the cause in one line in `## Context`.
 
+**Criteria and evidence.** Acceptance criteria check behaviour or structure: what exists, what no longer exists, which tests pass. Never a line, file or test count: a count can be met without reaching the goal, and it stops being true when other work lands. Counts and `path:line` details may stay in `## Context` as evidence, each marked with the date it was true (`as of 2026-12-24`). `implement` re-checks the evidence against the code before building (premise gone: `needs-info`; details moved: a note, then build); `code-review` judges the criteria, not the evidence.
+
 ### Light tickets
 
 A **light ticket** has the same frontmatter and a shorter body: only `## Context`, `## Acceptance criteria` and `## Out of scope` are required; `## Decisions that apply`, `## Files`, `## Questions` and `## Notes` may be left out. Use it for a small agreed change or a trivial-bug `fix`: one or two files, and no spec decisions or glossary entries to copy. Anything with spec decisions, glossary entries or a diagnose finding keeps the full body. A light ticket is still self-contained.

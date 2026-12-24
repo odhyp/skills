@@ -4,7 +4,7 @@ title: Criteria that check structure, and evidence dated to when it was written
 type: feat
 breaking: false
 scope: tickets
-status: ready-for-agent
+status: resolved
 spec: none
 depends_on: []
 source: to-tickets
@@ -39,11 +39,11 @@ Two problems:
 - plugins/odhyp/skills/code-review/SKILL.md (change, only if needed for the last decision)
 
 ## Acceptance criteria
-- [ ] `to-tickets` forbids count-based acceptance criteria and asks for dated evidence in `## Context`.
-- [ ] `TICKET-FORMAT.md` states the same rule next to the body sections.
-- [ ] `implement` has a re-check step before step 2's build that separates "premise gone" (`needs-info`) from "details moved" (note, then build).
-- [ ] `code-review` does not report drifted evidence as a finding.
-- [ ] `/contract-check` reports no disagreement about acceptance criteria or evidence.
+- [x] `to-tickets` forbids count-based acceptance criteria and asks for dated evidence in `## Context`.
+- [x] `TICKET-FORMAT.md` states the same rule next to the body sections.
+- [x] `implement` has a re-check step before step 2's build that separates "premise gone" (`needs-info`) from "details moved" (note, then build).
+- [x] `code-review` does not report drifted evidence as a finding.
+- [x] `/contract-check` reports no disagreement about acceptance criteria or evidence.
 
 ## Out of scope
 - Rewriting existing tickets in any project.
@@ -53,3 +53,9 @@ Two problems:
 ## Questions
 
 ## Notes
+- `TICKET-FORMAT.md`: new **Criteria and evidence** paragraph after the diagnose and trivial-bug lines, above Light tickets, so it covers every body shape.
+- `to-tickets` step 2 (Self-contained bullet): criteria check behaviour or structure, never a count; counts and `path:line` go in `## Context` dated `as of <today>`.
+- `implement` step 2: **Re-check the evidence** before the first test, ticket mode only. It checks `## Context` evidence dated or not, since older tickets carry no dates. Premise gone reuses the existing unclear path (`needs-info`); details moved adds an `Evidence drift:` line under `## Notes`.
+- Fix now (review): premise gone skips `needs-info` when an answered item under `## Questions` already covers it, so an answered ticket is not sent back with the same question.
+- `code-review` Acceptance row: drifted evidence is not a finding.
+- Contract check: `/contract-check` cannot be run from inside an implement run (it is user-only). Ran its check by hand over the files it reads, limited to criteria and evidence: no disagreement found. Run `/contract-check` before the next release as usual.

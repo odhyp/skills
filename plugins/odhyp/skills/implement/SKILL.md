@@ -52,6 +52,10 @@ Ask instead of building when the request is ambiguous; when it has significant a
 
 In ticket mode, the ticket is the whole brief: build exactly its acceptance criteria, inside its `## Decisions that apply` and `## Out of scope`. A light ticket may leave out `## Decisions that apply`, `## Files`, `## Questions` and `## Notes`: read a missing one as empty and build; when writing to a missing `## Questions` or `## Notes`, add it at the end of the body first. Read the spec, and when `parent:` is not `none` that parent ticket's `## Context` and `## Notes`, only as background: they never widen the ticket's scope. In direct mode, build exactly the brief.
 
+**Re-check the evidence** (ticket mode, before the first test): compare the counts and `path:line` details in `## Context`, dated or not, against the code as it is now.
+- **Premise gone** (the duplication, bug or gap the ticket is about no longer exists): treat the ticket as unclear (below), with a question naming what changed, unless an answered item under `## Questions` already covers it: then build as that answer says.
+- **Details only moved** (lines shifted, counts changed, the premise still holds): add one line under `## Notes`, `Evidence drift: <what moved>`, and build.
+
 For each acceptance criterion (direct mode: each expected outcome): write the test, run it and watch it go **red**, write the code that turns it **green**, refactor. A diagnose ticket (`source: diagnose`, `fix` or `perf`) starts with its `## Failing test to write first`; in direct mode, a diagnose finding starts with its `### Failing test to write first`. Changes with no testable behaviour (docs, skill text), and a failing test that reads `none`, skip red/green.
 
 Then run the full test and lint commands, in both modes. **Done when** both are clean.
