@@ -42,6 +42,10 @@ _Avoid_: lint, consistency audit
 One self-contained unit of work, sized for one fresh session; the handoff between contexts.
 _Avoid_: issue, task, story
 
+**Light ticket**:
+A **Ticket** for a small change whose body keeps only Context, Acceptance criteria and Out of scope.
+_Avoid_: mini ticket, short ticket
+
 **Spec**:
 The agreed design of a feature, background for its **Tickets** and the log of decisions changed during implementation.
 _Avoid_: PRD, design doc, RFC

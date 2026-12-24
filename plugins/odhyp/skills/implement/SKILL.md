@@ -50,7 +50,7 @@ Ask instead of building when the request is ambiguous; when it has significant a
 
 ## 2. Build, test-first
 
-In ticket mode, the ticket is the whole brief: build exactly its acceptance criteria, inside its `## Decisions that apply` and `## Out of scope`. Read the spec, and when `parent:` is not `none` that parent ticket's `## Context` and `## Notes`, only as background: they never widen the ticket's scope. In direct mode, build exactly the brief.
+In ticket mode, the ticket is the whole brief: build exactly its acceptance criteria, inside its `## Decisions that apply` and `## Out of scope`. A light ticket may leave out `## Decisions that apply`, `## Files`, `## Questions` and `## Notes`: read a missing one as empty and build; when writing to a missing `## Questions` or `## Notes`, add it at the end of the body first. Read the spec, and when `parent:` is not `none` that parent ticket's `## Context` and `## Notes`, only as background: they never widen the ticket's scope. In direct mode, build exactly the brief.
 
 For each acceptance criterion (direct mode: each expected outcome): write the test, run it and watch it go **red**, write the code that turns it **green**, refactor. A diagnose ticket (`source: diagnose`, `fix` or `perf`) starts with its `## Failing test to write first`; in direct mode, a diagnose finding starts with its `### Failing test to write first`. Changes with no testable behaviour (docs, skill text), and a failing test that reads `none`, skip red/green.
 

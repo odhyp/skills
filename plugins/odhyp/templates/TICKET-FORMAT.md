@@ -115,6 +115,23 @@ What NOT to build here.
 **Diagnose tickets** (`source: diagnose`, `type: fix` or `perf`), which `to-tickets` writes from a diagnose finding, add four sections right after `## Context`: `## Reproduction`, `## Expected / Actual`, `## Root cause`, `## Failing test to write first`.
 **Trivial-bug `fix` tickets** (cause known without a diagnosis) skip those four and state the cause in one line in `## Context`.
 
+### Light tickets
+
+A **light ticket** has the same frontmatter and a shorter body: only `## Context`, `## Acceptance criteria` and `## Out of scope` are required; `## Decisions that apply`, `## Files`, `## Questions` and `## Notes` may be left out. Use it for a small agreed change or a trivial-bug `fix`: one or two files, and no spec decisions or glossary entries to copy. Anything with spec decisions, glossary entries or a diagnose finding keeps the full body. A light ticket is still self-contained.
+
+Every skill reads a missing optional section as empty: no extra decisions, no fixed file list, no questions, no notes. A skill that writes to a missing `## Questions` or `## Notes` adds the section at the end of the body first.
+
+```markdown
+## Context
+Uploads over 10 MB fail with a bare 500. The handler has no size check.
+
+## Acceptance criteria
+- [ ] An upload over 10 MB gets a 413 with "File too large", covered by a test.
+
+## Out of scope
+- Making the limit configurable.
+```
+
 ## Example: `feat`
 
 ```markdown

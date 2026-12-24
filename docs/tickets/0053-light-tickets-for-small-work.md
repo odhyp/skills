@@ -4,7 +4,7 @@ title: Light tickets for small work
 type: feat
 breaking: false
 scope: tickets
-status: ready-for-agent
+status: resolved
 spec: none
 depends_on: []
 source: to-tickets
@@ -41,10 +41,10 @@ The frontmatter stays locked. Only the body gets a lighter form.
 - GLOSSARY.md (change, only if "light ticket" earns an entry)
 
 ## Acceptance criteria
-- [ ] `TICKET-FORMAT.md` names the required and optional body sections of a light ticket, says when to use one, and has a short example.
-- [ ] `to-tickets` says when to draft a light ticket and when the full body is required.
-- [ ] `implement` and `code-review` state that a missing optional section means none, and build or review without refusing.
-- [ ] The frontmatter section of `TICKET-FORMAT.md` is unchanged.
+- [x] `TICKET-FORMAT.md` names the required and optional body sections of a light ticket, says when to use one, and has a short example.
+- [x] `to-tickets` says when to draft a light ticket and when the full body is required.
+- [x] `implement` and `code-review` state that a missing optional section means none, and build or review without refusing.
+- [x] The frontmatter section of `TICKET-FORMAT.md` is unchanged.
 - [ ] `/contract-check` reports no disagreement about ticket sections.
 
 ## Out of scope
@@ -55,3 +55,8 @@ The frontmatter stays locked. Only the body gets a lighter form.
 ## Questions
 
 ## Notes
+- TICKET-FORMAT.md: new `### Light tickets` under Body, with when to use one, the missing-section rule (read as empty; a skill writing to a missing `## Questions` or `## Notes` adds it at the end first) and an upload-limit example. Frontmatter untouched.
+- to-tickets: a `Light ticket` bullet in step 2 (picked on its own, start from `ticket.md` and delete the optional sections); the self-contained bullet allows a missing `## Files`.
+- implement step 2 and code-review's Acceptance row read a missing optional section as empty.
+- GLOSSARY.md: added **Light ticket**, because three skills and the format now use the term.
+- `/contract-check` is user-invoked only (`disable-model-invocation`), so the agent could not run it. I checked ticket-section readers and writers by hand instead. Run `/contract-check` before release to tick the last criterion.
