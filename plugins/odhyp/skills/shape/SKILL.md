@@ -92,7 +92,7 @@ Print each grilling round in this shape:
 ```
 
 - Each question gets its own heading; the recommendation goes on its own line below it.
-- Lettered options appear in Explore rounds, and in a grilling question only as its prototype or code-shape variants (see Prototypes); the user answers like `1b, 2a`. Otherwise, in grilling rounds "yes" accepts the recommendation.
+- Lettered options appear in Explore rounds, and in a grilling question only as its prototype or code-shape variants (see Prototypes); the user answers by number and letter, upper or lower case, like `1b` or `2A`. Otherwise, in grilling rounds "yes" accepts the recommendation.
 - After the questions, add at most two lines on risk or anything not checked.
 
 Print the summary in this shape:
